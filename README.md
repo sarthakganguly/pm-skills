@@ -1,6 +1,6 @@
-# PM Skills: Bulletproof PRD Engineering
+# PM Skills: Product-First PRD Engineering
 
-> **Production-grade Product Management & Specification Engineering skills for AI coding agents.**  
+> **Product-first PRD skill: from customer problem and outcomes to engineering- and QA-ready specs.**  
 > Built for [Claude Code](https://claude.ai/code), [Cursor](https://cursor.com), [Codex](https://github.com/openai/codex), [OpenCode](https://github.com/opencode-ai), [Google Antigravity](https://deepmind.google), and all coding assistants supporting the open [Agent Skills standard](https://skills.sh).
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
@@ -10,84 +10,77 @@
 
 ## Why PM Skills?
 
-Most AI-generated Product Requirement Documents (PRDs) fail when handed to engineering and QA teams because they:
-1. **Rely on vague adjectives** (*"fast"*, *"seamless"*, *"graceful"*, *"robust"*) instead of quantified SLAs.
-2. **Omit edge cases and lifecycle states**, causing race conditions and webhook callback mismatches in production.
-3. **Generate hallucinated or outdated regulatory boilerplate** instead of mapping exact statutory mandates to system behaviors.
-4. **Leave requirements at document level**, requiring hours of manual work to translate into Jira or GitLab sprint backlogs.
+Most AI-generated Product Requirement Documents (PRDs) fail both product and engineering reviews because they:
+1. **Jump straight to solutions** without customer problem framing, evidence, or measurable outcomes with baselines.
+2. **Rely on vague adjectives** (*"fast"*, *"seamless"*, *"graceful"*, *"robust"*) instead of deterministic rules and quantified SLAs.
+3. **Omit edge cases and lifecycle states**, causing race conditions and webhook callback mismatches in production.
+4. **Generate unverified regulatory boilerplate** instead of mapping primary statutory mandates to concrete system behaviors.
+5. **Leave requirements at document level**, requiring hours of manual translation into QA matrices and Jira or GitLab sprint backlogs.
 
-**`pm-skills` eliminates this gap.** It teaches AI coding agents to think like veteran Principal Product Managers and Solutions Architects, producing airtight specifications where every requirement is deterministic, auditable, and directly convertible into automated test suites and sprint tickets.
+**`pm-skills` eliminates this gap.** Product thinking comes first and engineering rigour follows: PRDs start from customer problem, `EID-xxx` evidence, measurable metrics with instrumentation, Marty Cagan's four big risks, and Shape Up appetite—then enforce deterministic business rules, explicit state machines, verified compliance mapping, a 5-category QA matrix, and vertical INVEST user stories.
 
 ---
 
 ## Core Capabilities
 
-```
-  DISCOVER           SPECIFY           VERIFY             DECOMPOSE           TOOL GATE
- ┌─────────┐      ┌───────────┐      ┌──────────┐      ┌─────────────┐      ┌───────────┐
- │ Tiers & │ ───▶ │10-Section │ ───▶ │ 5-Axis QA│ ───▶ │   INVEST    │ ───▶ │Jira/GitLab│
- │ Scoping │      │State Table│      │  Matrix  │      │User Stories │      │Companion  │
- └─────────┘      └───────────┘      └──────────┘      └─────────────┘      └───────────┘
+```text
+  DISCOVER            PRODUCT FRAME        SPECIFY & VERIFY       DECOMPOSE            TOOL GATE
+ ┌──────────┐       ┌───────────────┐     ┌────────────────┐     ┌──────────────┐     ┌───────────┐
+ │ Problem, │ ────▶ │ Evidence,     │ ──▶ │ Rules, States, │ ──▶ │   INVEST     │ ──▶ │Jira/GitLab│
+ │ Tiers &  │       │ Metrics,      │     │ Compliance &   │     │User Stories  │     │Companion  │
+ │ Outcomes │       │ 4 Big Risks   │     │ 5-Axis QA      │     │(Gherkin ACs) │     │Backlogs   │
+ └──────────┘       └───────────────┘     └────────────────┘     └──────────────┘     └───────────┘
 ```
 
-### 1. Bidirectional Traceability (ISO/IEC/IEEE 29148)
-Every requirement receives a unique identifier that traces through the entire development lifecycle:
-* **`REQ-xxx`**: Functional business requirements and deterministic validation formulas.
-* **`NFR-xxx`**: Concrete, testable non-functional thresholds (e.g., `< 200ms` p95 latency, `RPO = 0`).
-* **`SEC-xxx`**: Security and statutory controls (encryption at rest, masking patterns, audit logs).
-* **`QA-xxx`**: Explicit test cases covering happy path, boundaries, concurrency, and security.
-* **`US-xxx`**: Sprint-ready Agile User Stories with Gherkin acceptance criteria.
+### 1. Product-First PRD Structure (15 Named Sections)
+Sections are referenced by name (never brittle section numbers) and scaled by tier:
+* **Document Control** (owners, RACI stakeholders/approvers, research/design links)
+* **Problem & Opportunity** (customer-first problem statement, segment & JTBD, `EID-xxx` evidence table, why now, current workarounds)
+* **Outcomes & Success Metrics** (North-star/Primary/Guardrail/Leading metrics with Baseline, Target, By when, plus analytics instrumentation plan and optional experiment design)
+* **Product Risks & Solution Approach** (Four-Risks table, ≥ 2 solution options including "do nothing", Shape Up appetite/no-gos/rabbit holes, scope boundaries)
+* **User Experience** (happy & failure journeys, wireframe links, microcopy, WCAG 2.2 AA accessibility, localisation)
+* **Personas, System Actors & Permissions** (RBAC matrix, PII visibility, Maker-Checker)
+* **Functional Requirements & Deterministic Rules** (`REQ-xxx` with priority, ISO/IEC/IEEE 29148 `Rationale`, `Traces to`, validation, error handling)
+* **State Machine & Flow** (Mermaid diagram + transition table, timeouts, retries, reconciliation)
+* **Compliance & Regulatory Requirements** (pluggable domain baseline mapped to system behaviors)
+* **Non-Functional Requirements & SLAs** (concrete numerical thresholds)
+* **QA Test Matrix** (5-category coverage)
+* **Launch & Rollout** (feature flags, canary, kill-switch, and go-to-market readiness checklist with owners & dates)
+* **Agile User Story Decomposition** (`Story Traceability Table`, vertical INVEST stories, optional Tool Gate)
+* **Open Questions & Assumptions Log** (single consolidated tracker with category, impact, owner, due date, status)
+* **Appendix: Engineering Detail** *(optional, Tech Lead-owned)* (API contracts, data models, integer/decimal monetary precision)
 
 ### 2. Tiered Complexity Sizing
-Not every feature needs a 20-page document. The skill assesses complexity up front:
-* **Lightweight Tier (≤ 3 requirements):** Lean functional spec for simple features.
-* **Standard Tier (4–15 requirements):** Complete PRD including state machine, NFRs, QA matrix, and user stories.
-* **Comprehensive Tier (15+ requirements / Regulated):** Full enterprise PRD including RBAC matrices, compliance modules, reconciliation loops, and companion backlogs.
+Not every feature needs every section. The skill assesses complexity up front:
 
-### 3. Deterministic State Machines & Rollback Tables
-Every multi-state lifecycle is mapped with:
-* Fenced **Mermaid diagrams** (`stateDiagram-v2` or `sequenceDiagram`).
-* Structured **State Transition Tables** with columns: `Current State | Trigger/Event | Guard Condition | Next State | Side Effects | Rollback/Failure Action`.
-* Complete separation of terminal (`SUCCESS`, `FAILED`, `REVERSED`) and non-terminal pending states (`INITIATED`, `PENDING_WEBHOOK`), ensuring timeouts and recovery loops are strictly defined.
+| Tier | Signal | Sections Included |
+| :--- | :--- | :--- |
+| **Lightweight** | ≤ 3 requirements, single system, no multi-state lifecycle, no regulatory overlay | **Document Control**, **Problem & Opportunity** (short), **Outcomes & Success Metrics**, **Functional Requirements & Deterministic Rules**, **Non-Functional Requirements & SLAs**, **QA Test Matrix** (minimum), **Open Questions & Assumptions Log** |
+| **Standard** | 4–24 requirements, or a state lifecycle, or ≤ 3 systems | All sections except **Compliance & Regulatory Requirements** and **Appendix: Engineering Detail**, unless requested |
+| **Comprehensive** | ≥ 25 requirements, *or any* of: money movement, PII, regulated domain, multi-system integration | All sections (**Appendix: Engineering Detail** optional / when requested) |
 
-### 4. Pluggable Compliance Baselines (2025–2026 Standards)
-Includes pre-built, production-audited regulatory references for high-stakes domains (with Indian Fintech as a portable specialization):
-* **RBI Digital Lending Directions (2025):** Direct fund flows, standardized Key Fact Statements (KFS), look-up cooling periods, LSP data minimization.
-* **RBI Payment Aggregator Directions (2025):** PA-Online, PA-Physical, and PA-Cross Border rules, escrow settlement discipline.
-* **Data Localization & Tokenization:** RBI 2018 payment data storage directive, Card-on-File Tokenization (CoFT), and UIDAI Aadhaar Data Vault (ADV Circular 8 of 2025) with HSM (FIPS 140-2 Level 3) requirements.
-* **DPDP Act (2023) & DPDP Rules (2025):** Itemized notice/consent workflows, purpose limitation, Consent Manager integration, child data safeguards.
-* **CERT-In (2022):** Mandatory 6-hour cybersecurity incident reporting, NTP clock synchronization, and 185-day system log retention.
-* **SEBI CSCRF (2024):** Cybersecurity & Cyber Resilience Framework for capital markets.
+### 3. Bidirectional Traceability (ISO/IEC/IEEE 29148)
+Every requirement traces backward to customer evidence and forward to tests and stories:
+* **`EID-xxx`**: Customer research, funnel analytics, support tickets, or cohort evidence with strength rating.
+* **`REQ-xxx`**: Atomic functional requirements with `Rationale` and `Traces to` (`EID-xxx` / metric).
+* **`NFR-xxx` & `SEC-xxx`**: Concrete numerical SLAs and mapped statutory controls.
+* **`QA-xxx`**: Explicit test cases across Positive, Negative, Boundary, Concurrency/Idempotency, and Security/Compliance.
+* **`US-xxx`**: Sprint-ready vertical Agile User Stories with Gherkin acceptance criteria.
 
-### 5. 5-Category QA Matrix & Edge Case Catalog
-A structured test matrix ready for QA automation covering all five distinct vectors:
-1. **Positive (Happy Path):** Core functional flow.
-2. **Negative (Validation/Auth):** Tampered tokens, expired sessions, invalid payloads.
-3. **Boundary & Edge Cases:** Monetary limits, ₹0.01 smallest units, Banker's rounding (`HALF_EVEN`).
-4. **Concurrency & Idempotency:** Rapid double-clicks (same idempotency key within 10ms), out-of-order webhooks, upstream gateway timeouts (`504`) with delayed callbacks.
-5. **Security & Compliance:** PII leakage checks in logs/APM, unauthenticated HMAC webhooks, replay attacks.
+### 4. Pluggable Compliance Baselines (Primary-Source Verified)
+Includes a primary-source-linked Indian Fintech compliance baseline (`references/compliance-indian-fintech.md`) covering:
+* **RBI Digital Lending Directions (2025):** Direct disbursal/repayment (para 9), KFS (para 8), minimum 1-day cooling-off (para 10), LSP data restrictions.
+* **RBI Payment Aggregator Directions (2025):** PA-O, PA-P, PA-CB categorisation (para 4), escrow discipline, merchant CDD.
+* **Payment Data Localisation & CoFT:** RBI 2018 storage directive & FAQ 5 (24-hour / 1-business-day foreign processing deletion & India return), Card-on-File Tokenisation circulars.
+* **RBI Account Aggregator (2025), IT Governance (2023), & FREE-AI Committee Report (2025):** Structured discovery prompts for consent, governance, and AI/ML features.
+* **NPCI UPI AutoPay (UPI Consolidated Circular):** Clause 14.8 mandatory 24-hour pre-debit notification & clause 14.10 exemptions (FASTag, UPI LITE auto top-up, NCMC).
+* **DPDP Act (2023) & DPDP Rules (2025):** Phased 18-month commencement, itemised notice, Consent Manager, breach notification.
+* **CERT-In (2022) & UIDAI ADV (Circular 14 of 2025):** 6-hour incident reporting, NIC/NPL NTP sync, **180-day** log retention in India; FIPS 140-2 Level 3+ HSM and GCC/ADV-as-a-service SOC 2 Type II rules.
+* **SEBI CSCRF (2024) & RBI Commercial Banks KYC Directions (2025):** 5-year record retention (para 50).
 
-### 6. Agile User Story Decomposition (INVEST Standard)
-Slices features **vertically** (delivering end-to-end functionality across UI, API, and DB in each slice) rather than horizontally:
-* Standard narrative format: *As a `<persona>`, I want `<capability>`, so that `<benefit>`*.
-* Explicit Gherkin Acceptance Criteria (`Scenario`, `Given`, `When`, `Then`, `And`).
-* Preconditions, complexity sizing (story points / T-shirt sizes), and feature flag tags.
-
-### 7. Optional Tool Gate (Jira & GitLab Backlog Generation)
-Decomposes epics into parent/child issue hierarchies and outputs dedicated companion backlog files:
-* **Jira Support:**
-  * Asks whether your team uses **Jira Cloud** (Standard Markdown) or **Jira Data Center** (Wiki Markup `h2.`, `{code}`).
-  * Formats parent epics using modern Jira **`Parent`** field semantics.
-  * Embeds Jira Components and Labels.
-  * **Optional Bulk CSV (`docs/backlog-jira.csv`):** Generates ready-to-import CSV files for Jira's web importer.
-* **GitLab Support (`docs/backlog-gitlab.md`):**
-  * Group Epic ➔ Project Issue hierarchy.
-  * Scoped labels (`region::*`, `workflow::grooming`, `triage::pending`, `type::enhancement`).
-  * Executable **GitLab Quick Actions** (`/epic`, `/weight`, `/label`) for instant copy-pasting into GitLab.
-* **Generic Issue Trackers (`docs/backlog-[tool].md`):** Custom tags and milestone formatting for Linear, GitHub Issues, etc.
-
-### 8. Interactive Definition of Done (DoD) Gate
-Quality gates are **never silently assumed**. If a Definition of Done is requested, the skill presents a baseline checklist to the user for review and customization (code coverage thresholds, telemetry events, zero PII logging, feature flag verification) before embedding.
+### 5. Worked Example & Evaluation Suite
+* **Worked Example:** See [examples/example-prd-upi-autopay.md](./examples/example-prd-upi-autopay.md) for a complete Comprehensive-tier PRD demonstrating all sections, Mermaid state diagrams, compliance citations, 5-category QA matrix, and vertical stories.
+* **Evals:** See [evals/README.md](./evals/README.md) and [evals/evals.json](./evals/evals.json) for Comprehensive, Lightweight, and Audit-mode test prompts and expectations.
 
 ---
 
@@ -95,23 +88,17 @@ Quality gates are **never silently assumed**. If a Definition of Done is request
 
 Install using the open `skills` CLI directly into your AI coding assistant:
 
-### Install all skills in this package:
 ```bash
+# Install all skills in this package
 npx skills add sarthakganguly/pm-skills
-```
 
-### Install only `prd-engineering`:
-```bash
+# Install only prd-engineering
 npx skills add sarthakganguly/pm-skills --skill prd-engineering
-```
 
-### Install globally across all projects:
-```bash
+# Install globally across all projects
 npx skills add sarthakganguly/pm-skills -g
-```
 
-### Updating to the Latest Version:
-```bash
+# Update to the latest version
 npx skills update prd-engineering
 ```
 
@@ -121,33 +108,36 @@ npx skills update prd-engineering
 
 ```text
 pm-skills/
-├── LICENSE                                    # MIT Open Source License
-├── package.json                               # npm & Agent Skills discovery metadata
-├── README.md                                  # Documentation & capability reference
+├── CHANGELOG.md                                   # Version history (v2.0.0 product-first upgrade)
+├── LICENSE                                        # MIT Open Source License
+├── package.json                                   # npm & Agent Skills metadata
+├── plugin.json                                    # Plugin manifest
+├── README.md                                      # Documentation & capability reference
+├── evals/
+│   ├── README.md                                  # How to run skill evaluations
+│   ├── evals.json                                 # Comprehensive, Lightweight & Audit-mode evals
+│   └── files/
+│       └── flawed-prd.md                          # Seeded-defect fixture for audit eval
+├── examples/
+│   └── example-prd-upi-autopay.md                 # Worked Comprehensive-tier PRD example
 └── skills/
     └── prd-engineering/
-        ├── SKILL.md                           # Main skill instructions & execution workflow
-        └── references/                        # Portable reference modules (loaded on demand)
-            ├── compliance-indian-fintech.md   # Statutory baseline (RBI, NPCI, DPDP, CERT-In, UIDAI)
-            ├── qa-matrix-guide.md             # 5-category test matrix & distributed edge cases
-            └── story-decomposition-guide.md   # INVEST vertical slicing, Jira/GitLab Tool Gate, DoD
+        ├── SKILL.md                               # Main skill instructions & execution workflow
+        └── references/                            # Portable reference modules (loaded on demand)
+            ├── compliance-indian-fintech.md       # Statutory baseline with primary sources
+            ├── product-discovery-guide.md         # Problem statements, evidence, metrics, 4 risks
+            ├── qa-matrix-guide.md                 # 5-category test matrix & edge case catalog
+            └── story-decomposition-guide.md       # INVEST vertical slicing, Tool Gate, DoD
 ```
-
-### Architecture Principles:
-* **Progressive Disclosure:** Reference guides live inside `references/` and are loaded by the agent only when needed, preserving context window budget and token efficiency.
-* **Portability:** Placing `references/` directly within `skills/prd-engineering/` ensures that when someone installs the skill via `npx skills add ... --skill prd-engineering`, all supporting guides travel with the skill.
-* **Zero Model Bias:** Written with model-neutral process guidelines rather than model-specific prompt tricks.
 
 ---
 
 ## Example Invocations
 
-You can invoke this skill across various development scenarios:
-
-* *"Draft a comprehensive PRD for our new UPI AutoPay recurring payment mandate flow."*
-* *"Create an engineering spec for dynamic QR code generation during checkout, with Jira Cloud story decomposition."*
-* *"Audit this draft PRD for regulatory compliance gaps under Indian DPDP Act and RBI guidelines."*
-* *"Generate a lightweight PRD and QA test matrix for our webhook retry mechanism."*
+* *"Draft a comprehensive PRD for UPI AutoPay EMI repayment in our lending app. Use best-practice assumptions."*
+* *"Write a lightweight spec for letting users choose email vs SMS for login alerts."*
+* *"Audit this draft PRD for missing evidence, unmeasured metrics, state gaps, and Indian fintech compliance holes."*
+* *"Create a Standard PRD for checkout dynamic UPI QR with Jira Cloud story decomposition."*
 
 ---
 
