@@ -52,12 +52,12 @@ All test cases must use this explicit tabular layout:
 
 ## 3. Tier-Based Test Matrix Sizing
 
-* **Lightweight Tier (≤3 requirements):**
+* **Lightweight Tier (≤ 3 requirements, single system, no multi-state lifecycle, no regulatory overlay):**
   * Minimum 1 Positive + 1 Negative test per requirement.
   * Focus on basic inputs, auth rejection, and primary output state.
-* **Standard Tier (4–15 requirements):**
+* **Standard Tier (4–24 requirements, or a state lifecycle, or ≤ 3 systems):**
   * Minimum 2 tests per requirement across at least 3 categories.
   * Must include State Machine transition validations and boundary cases.
-* **Comprehensive Tier (15+ requirements or Regulated):**
+* **Comprehensive Tier (≥ 25 requirements, or any of: money movement, PII, regulated domain, multi-system integration):**
   * Full coverage of all 5 categories.
   * Must include all applicable catalog scenarios (idempotency, concurrency, reconciliation, and audit trail validation).

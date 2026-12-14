@@ -293,5 +293,13 @@ During Phase 1 discovery, if the user opts for a Definition of Done, present thi
 > *Would you like to keep these standard quality gates, customize any items, or omit DoD?"*
 
 ### Embedding Rules
-1. **If confirmed or customized:** Embed the approved checklist either as a global Section 10.3 sub-block in the PRD, or inside each story specification block in the companion backlog file.
+1. **If confirmed or customized:** Embed the approved checklist either as a global sub-block in the **Agile User Story Decomposition** section of the PRD, or inside each story specification block in the companion backlog file.
 2. **If omitted:** Do not include a DoD checklist in the stories or PRD.
+
+---
+
+## Further Reading
+
+* INVEST: Bill Wake, [INVEST in Good Stories, and SMART Tasks](https://xp123.com/invest-in-good-stories-and-smart-tasks/)
+* SPIDR: Mike Cohn, [Five Simple but Powerful Ways to Split User Stories](https://www.mountaingoatsoftware.com/blog/five-simple-but-powerful-ways-to-split-user-stories)
+* Story Mapping: Jeff Patton, [User Story Mapping](https://jpattonassociates.com/story-mapping/)
