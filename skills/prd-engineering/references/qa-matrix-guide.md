@@ -8,14 +8,11 @@ This guide provides test design patterns, coverage rules, and an edge case catal
 
 Every PRD must structure its QA Test Matrix across these five categories:
 
-```
-┌────────────────────────────────────────────────────────┐
-│                   QA Test Matrix                       │
-├─────────────┬─────────────┬────────────┬───────────────┤
-│  Positive   │  Negative   │  Boundary  │ Concurrency / │  Security &   │
-│ (Happy Path)│ (Validation)│(Edge Cases)│  Idempotency  │  Compliance   │
-└─────────────┴─────────────┴────────────┴───────────────┴───────────────┘
-```
+* **Positive (Happy Path):** Core expected user and system flow
+* **Negative (Validation / Auth):** Invalid inputs, missing permissions, expired or tampered tokens
+* **Boundary (Edge Cases):** Minimum/maximum limits, smallest currency units, rounding rules
+* **Concurrency / Idempotency:** Duplicate submissions, race conditions, out-of-order webhooks, timeouts
+* **Security & Compliance:** PII masking in logs, signature verification, replay protection, audit trails
 
 ### Table Column Format
 All test cases must use this explicit tabular layout:

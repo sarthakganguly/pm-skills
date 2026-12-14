@@ -68,7 +68,7 @@ When a feature has multiple variations (e.g., multiple payment methods, tier-bas
 
 Each story in the PRD should follow this schema to make downstream processing through a tool gate (Jira, Linear, GitHub Issues) completely deterministic:
 
-```markdown
+````markdown
 #### [US-ID]: [Imperative Action Title]
 
 - **As a** <Persona / Role>
@@ -102,7 +102,7 @@ Scenario: [Title of scenario]
 - [ ] Telemetry & trace IDs emitted in application logs
 - [ ] Zero unmasked PII in logs or error bodies
 - [ ] Feature flag tested enabled and disabled
-```
+````
 
 ---
 
@@ -140,7 +140,7 @@ Ask the user:
 #### 3. Jira Companion Output Template (`docs/backlog-jira.md`):
 
 ##### When Jira Cloud (Markdown Auto-formatting):
-```markdown
+````markdown
 # Epic: [EPIC-KEY / Name] [Module / Feature Title]
 
 ## Story: [US-101] [Imperative Action Title]
@@ -167,7 +167,7 @@ Scenario: Successful QR generation
 - **Traced REQ:** `REQ-101`
 - **Traced QA:** `QA-101`, `QA-105`
 - **Feature Flag:** `checkout_upi_dynamic_qr_v1`
-```
+````
 
 ##### When Jira Data Center (Text Formatting Notation / Wiki Markup):
 ```text
@@ -227,7 +227,7 @@ Ask the user for specific scoped labels or apply defaults:
 #### 3. GitLab Companion Output Template (`docs/backlog-gitlab.md`):
 Include **GitLab Quick Actions** directly in the markdown block so developers can paste the entire block into a new GitLab issue and have labels, weight, and epic automatically applied:
 
-```markdown
+````markdown
 # Epic: [Group Epic Name or &123]
 
 ---
@@ -256,7 +256,7 @@ Scenario: Successful QR generation
 - **Verification Tests:** `QA-101`, `QA-105`
 - **State Transition:** `CART_LOCKED` ➔ `PENDING_SCAN`
 - **Feature Flag:** `checkout_upi_dynamic_qr_v1`
-```
+````
 
 ---
 
