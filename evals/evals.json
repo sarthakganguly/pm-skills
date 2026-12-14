@@ -1,0 +1,55 @@
+{
+  "skill_name": "prd-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a PRD for UPI AutoPay EMI repayment in our lending app. Use best-practice assumptions.",
+      "expected_output": "A Comprehensive-tier product-first PRD covering customer problem, evidence/open-question logging, metrics with baselines/targets/dates, four-risks table, deterministic requirements with rationale and traceability, state machine with 24-hour pre-debit gate and revocation, Indian fintech compliance links, 5-category QA matrix, and zero TBD outside Open Questions.",
+      "files": [],
+      "expectations": [
+        "The tier is stated as Comprehensive and justified.",
+        "Problem & Opportunity has an evidence table, or missing evidence is logged as high-impact open questions.",
+        "Every metric has a baseline (or a logged question), a target, and a date.",
+        "The four-risks table is present.",
+        "Every REQ has a rationale and a Traces to field.",
+        "The state machine includes the 24-hour pre-debit notification and the revocation path.",
+        "The compliance section cites the Digital Lending Directions 2025 and NPCI AutoPay pre-debit rule, with links.",
+        "The CERT-In retention, if mentioned, is 180 days.",
+        "The QA matrix covers all 5 categories.",
+        "There are no TBDs outside Open Questions."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write a quick spec for letting users choose email vs sms for login alerts.",
+      "expected_output": "A concise Lightweight-tier PRD with short Problem & Opportunity and Outcomes sections, deterministic rules, NFRs, at least 1 positive and 1 negative test per requirement, and no Comprehensive-only sections.",
+      "files": [],
+      "expectations": [
+        "The tier is Lightweight.",
+        "Problem & Opportunity and Outcomes are present but short.",
+        "There is no state machine, compliance section, or story decomposition unless justified.",
+        "Each requirement has at least 1 positive and 1 negative test.",
+        "The output stays proportionate (no Comprehensive-only sections)."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Audit this PRD and list gaps",
+      "expected_output": "A structured PRD audit identifying all nine seeded product, engineering, state-machine, compliance, QA, and slicing defects in evals/files/flawed-prd.md.",
+      "files": [
+        "evals/files/flawed-prd.md"
+      ],
+      "expectations": [
+        "Identifies the solution-first problem statement (and prescribed implementation tools).",
+        "Identifies 'Increase engagement' as a vague goal with no baseline, target, or date.",
+        "Identifies unquantified/vague wording ('fast' and 'handle gracefully').",
+        "Identifies the non-terminal PENDING state with no timeout, retry, or reconciliation path.",
+        "Identifies the incorrect CERT-In log retention claim of 185 days (should be 180 days).",
+        "Identifies storing monetary amounts as float instead of integer minor units or exact decimal with rounding mode.",
+        "Identifies the happy-path-only QA matrix missing negative, boundary, concurrency/idempotency, and security/compliance categories.",
+        "Identifies horizontally sliced user stories ('Create database table' / 'Build API endpoint') instead of vertical slices.",
+        "Identifies the 'TBD' marker in the PRD body outside an Open Questions & Assumptions Log."
+      ]
+    }
+  ]
+}
